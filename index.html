@@ -36,6 +36,47 @@
           <p class="app-subtitle">Plan your day and keep every task saved automatically.</p>
         </div>
       </div>
+
+      <button
+        id="theme-toggle"
+        type="button"
+        class="theme-toggle"
+        aria-label="Switch to dark mode"
+        title="Toggle light/dark theme"
+      >
+        <svg
+          class="theme-icon theme-icon--moon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+        </svg>
+        <svg
+          class="theme-icon theme-icon--sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+      </button>
     </header>
 
     <main class="app-card">
@@ -72,6 +113,65 @@
           </div>
           <p id="form-feedback" class="form-feedback" role="alert" aria-live="polite"></p>
         </form>
+      </section>
+
+      <section class="toolbar-section" aria-label="Task summary and filters">
+        <div class="stats-bar">
+          <div class="stats-pills" aria-live="polite">
+            <span class="stat-pill">
+              <strong id="count-total">0</strong> Total
+            </span>
+            <span class="stat-pill stat-pill--active">
+              <strong id="count-active">0</strong> Active
+            </span>
+            <span class="stat-pill stat-pill--completed">
+              <strong id="count-completed">0</strong> Completed
+            </span>
+          </div>
+
+          <button
+            id="clear-completed-btn"
+            type="button"
+            class="btn-clear-completed"
+            disabled
+          >
+            Clear Completed
+          </button>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter tasks by status">
+          <button
+            type="button"
+            class="filter-btn is-active"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            <span>All</span>
+            <span id="badge-all" class="filter-count">0</span>
+          </button>
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter="active"
+            aria-pressed="false"
+          >
+            <span>Active</span>
+            <span id="badge-active" class="filter-count">0</span>
+          </button>
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter="completed"
+            aria-pressed="false"
+          >
+            <span>Completed</span>
+            <span id="badge-completed" class="filter-count">0</span>
+          </button>
+        </div>
       </section>
 
       <section class="tasks-section" aria-label="Task list">
