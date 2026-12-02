@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="To-Do List Web App built with HTML5, CSS3, and Vanilla JavaScript using localStorage persistence for Synent Technologies Web Development Internship Task 5."
+  >
+  <title>TaskFlow — To-Do List Web App</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-group">
+        <img
+          src="assets/icons/logo.svg"
+          alt="TaskFlow logo"
+          class="brand-logo"
+          width="44"
+          height="44"
+        >
+        <div class="brand-text">
+          <span class="internship-badge">Synent Technologies • Task 5</span>
+          <h1 class="app-title">To-Do List Web App</h1>
+          <p class="app-subtitle">Plan your day and keep every task saved automatically.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-card">
+      <section class="composer-section" aria-label="Add new task">
+        <form id="task-form" class="task-form" novalidate>
+          <label for="task-input" class="sr-only">Task description</label>
+          <div class="input-row">
+            <input
+              id="task-input"
+              name="taskText"
+              type="text"
+              class="task-input"
+              placeholder="Write a task (e.g., Finish internship UI polish)..."
+              autocomplete="off"
+              maxlength="160"
+              aria-describedby="form-feedback"
+            >
+            <button id="add-task-btn" type="submit" class="btn-add">
+              <svg
+                class="btn-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14" />
+                <path d="M5 12h14" />
+              </svg>
+              <span>Add Task</span>
+            </button>
+          </div>
+          <p id="form-feedback" class="form-feedback" role="alert" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="tasks-section" aria-label="Task list">
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+        <div id="empty-state" class="empty-state">
+          <img
+            src="assets/icons/empty-tasks.svg"
+            alt=""
+            class="empty-illustration"
+            width="120"
+            height="100"
+            aria-hidden="true"
+          >
+          <h2 id="empty-title" class="empty-title">No tasks yet</h2>
+          <p id="empty-subtitle" class="empty-subtitle">
+            Add your first task above to get started. Everything saves locally in your browser.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        Built with HTML5, CSS3 &amp; Vanilla JavaScript • Candidate:
+        <strong>Salma Akther Mim</strong>
+      </p>
+    </footer>
+  </div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
